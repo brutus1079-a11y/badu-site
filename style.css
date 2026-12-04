@@ -731,13 +731,20 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
 .fpartner{margin:8px 0 0!important;font-size:13px!important;color:#D7E8DA!important}
 .fgrid2 .fpartner a{display:inline;padding:0;font-size:13px;color:#FFD15C;text-decoration:underline}
 
-/* Leistung-Knöpfe (05.12.2026) */
-.lhide{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;padding:0!important;border:0!important}
-.lchips{display:flex;flex-direction:column;gap:8px}
-.lchead{font-size:12px;font-weight:700;color:#5C6D60;letter-spacing:.01em}
-.lcgrid{display:flex;flex-wrap:wrap;gap:8px}
-.lcgrid button{font:inherit;font-size:14px;font-weight:600;color:#0D3B1A;background:#F9FAF7;border:1.5px solid #D7E0D8;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .1s;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-.lcgrid button:active{transform:scale(.97)}
-.lcgrid button.on{background:#0F5323;border-color:#0F5323;color:#fff}
-.lcgrid button:focus-visible{outline:3px solid #FFB205;outline-offset:2px}
-@media (hover:hover) and (pointer:fine){.lcgrid button:not(.on):hover{border-color:#0F5323}}
+/* Datum: kein «tt/mm/jjjj» im leeren Feld, ganzes Feld öffnet den Kalender (05.12.2026) */
+.qf input[type=date]{position:relative}
+.qf input[type=date]:not(:focus):not(.has){color:transparent}
+.qf input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;opacity:0;cursor:pointer}
+/* Leistung-Auswahl: Liste in Badu-Farben (Chrome/Edge mit anpassbarem Select; andere Browser: Standard) */
+@supports (appearance:base-select){
+.qf select[name=Leistung],.qf select[name=Leistung]::picker(select){appearance:base-select}
+.qf select[name=Leistung]{border:0;background:transparent;padding:2px 0;font-size:16px;color:#0D3B1A;width:100%}
+.qf select[name=Leistung]::picker-icon{content:"";width:8px;height:8px;border-right:2px solid #5C6D60;border-bottom:2px solid #5C6D60;transform:translateY(-3px) rotate(45deg);margin-right:4px;transition:transform .2s}.qf select[name=Leistung]:open::picker-icon{transform:translateY(2px) rotate(225deg)}
+.qf select[name=Leistung]::picker(select){border:1.5px solid #D7E0D8;border-radius:14px;background:#FFFFFF;box-shadow:0 18px 40px rgba(13,59,26,.18);padding:6px;margin-top:6px}
+.qf select[name=Leistung] optgroup{font-size:12px;font-weight:700;color:#5C6D60;padding:8px 10px 2px}
+.qf select[name=Leistung] option{font-size:15px;font-weight:600;color:#0D3B1A;padding:9px 12px;border-radius:10px;cursor:pointer}
+.qf select[name=Leistung] option:first-of-type{color:#5C6D60;font-weight:500}
+.qf select[name=Leistung] option:hover,.qf select[name=Leistung] option:focus-visible{background:#EAF2EB;outline:none}
+.qf select[name=Leistung] option:checked{background:#0F5323;color:#fff}
+.qf select[name=Leistung] option::checkmark{color:#FFB205}
+}
