@@ -730,3 +730,14 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
 /* Partner-Link im Footer (31.10.2026) */
 .fpartner{margin:8px 0 0!important;font-size:13px!important;color:#D7E8DA!important}
 .fgrid2 .fpartner a{display:inline;padding:0;font-size:13px;color:#FFD15C;text-decoration:underline}
+
+/* Leistung-Knöpfe (05.12.2026) */
+.lhide{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;padding:0!important;border:0!important}
+.lchips{display:flex;flex-direction:column;gap:8px}
+.lchead{font-size:12px;font-weight:700;color:#5C6D60;letter-spacing:.01em}
+.lcgrid{display:flex;flex-wrap:wrap;gap:8px}
+.lcgrid button{font:inherit;font-size:14px;font-weight:600;color:#0D3B1A;background:#F9FAF7;border:1.5px solid #D7E0D8;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .1s;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.lcgrid button:active{transform:scale(.97)}
+.lcgrid button.on{background:#0F5323;border-color:#0F5323;color:#fff}
+.lcgrid button:focus-visible{outline:3px solid #FFB205;outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.lcgrid button:not(.on):hover{border-color:#0F5323}}
