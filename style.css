@@ -863,3 +863,19 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
  .fbtns .btn{flex:1 1 100%!important;white-space:nowrap}
  .envhint{display:none}
 }
+/* Handy: keine weisse Kopfzeile, nur Logo; Leiste nur Icons, Menü statt Telefon (05.12.2026) */
+.rflogo{display:none}
+.rail button.ri{border:0;background:none;font:inherit;cursor:pointer}
+@media (max-width:1023px){
+ body.has-rail .gh{display:none!important}
+ body.has-rail main{padding-top:0!important}
+ body.has-rail section{scroll-margin-top:0}
+ .rflogo{display:block;position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:14px;z-index:46;width:64px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+ .rflogo img{width:100%;height:auto;display:block}
+ .rail{height:64px}
+ .rail .rt{display:none}
+ .rail .ri,.rail .rcta{height:50px;gap:0}
+ .rail .ri svg,.rail .rcta svg{width:26px;height:26px}
+ .rail .rcta span{display:none}
+ .rail .rbadge{left:calc(50% + 7px);top:9px}
+}

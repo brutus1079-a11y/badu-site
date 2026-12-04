@@ -255,7 +255,7 @@ var GREV={"rating": 4.9, "count": 43, "url": "https://maps.app.goo.gl/Wn3R3nRprt
 (function(){
  var nav=document.querySelector('.gh .nav');if(!nav)return;
  var R=document.body.dataset.root||'./',W='https://wa.me/41788307216';
- var I={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/>',leistungen:'<path d="M4 7h16M4 12h16M4 17h10"/>',abnahmegarantie:'<path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/>',tipps:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>','ueber-uns':'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/>',wa:'<path d="M20 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/>',tel:'<path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/>'};
+ var I={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/>',leistungen:'<path d="M4 7h16M4 12h16M4 17h10"/>',abnahmegarantie:'<path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/>',tipps:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>','ueber-uns':'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/>',wa:'<path d="M20 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/>',tel:'<path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/>'};
  function sv(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>'}
  function item(href,k,label,cls,extra){return '<a class="ri '+(cls||'')+'" href="'+href+'"'+(extra||'')+'>'+sv(k)+'<span class="rt">'+label+'</span><span class="tip">'+label+'</span></a>'}
  var on=(nav.querySelector('a.on')||{}).dataset,cur=on?on.k:'';
@@ -263,8 +263,9 @@ var GREV={"rating": 4.9, "count": 43, "url": "https://maps.app.goo.gl/Wn3R3nRprt
   '<button type="button" class="rtog" aria-label="Menü ausklappen" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>'+
   '<a class="rlogo" href="'+R+'" aria-label="Badu – Startseite"><img src="'+R+'img/badu-logo.webp" alt="" width="462" height="369"><b>Badu Facility</b></a>';
  [].forEach.call(nav.querySelectorAll('a'),function(a){var k=a.dataset.k;if(!I[k])return;h+=item(a.getAttribute('href'),k,a.textContent.trim(),(k===cur?'on ':'')+(k==='abnahmegarantie'||k==='tipps'||k==='ueber-uns'?'desk':''),k===cur?' aria-current="page"':'')});
- h+='<span class="rsep"></span>'+item(W,'wa','WhatsApp','',' target="_blank" rel="noopener"').replace('</span><span class="tip">','</span><span class="rbadge"></span><span class="tip">')+item('tel:+41788307216','tel','Anrufen')+
+ h+='<span class="rsep"></span>'+item(W,'wa','WhatsApp','',' target="_blank" rel="noopener"').replace('</span><span class="tip">','</span><span class="rbadge"></span><span class="tip">')+item('tel:+41788307216','tel','Anrufen','desk')+'<button type="button" class="ri mob rmenu" aria-label="Menü öffnen">'+sv('menu')+'<span class="rt">Menü</span></button>'+
   '<span class="rgrow"></span><a class="rcta" href="'+(document.getElementById('offerte')?'#offerte':R+'offerte/')+'"'+(document.getElementById('offerte')?' data-pre=""':'')+'>'+sv('mail')+'<span>Offerte</span></a>';
+ var fl=document.createElement('a');fl.className='rflogo';fl.href=R;fl.setAttribute('aria-label','Badu – Startseite');fl.innerHTML='<img src="'+R+'img/badu-logo.webp" alt="" width="462" height="369">';document.body.appendChild(fl);
  var r=document.createElement('nav');r.className='rail';r.setAttribute('aria-label','Menü');r.innerHTML=h;document.body.appendChild(r);document.body.classList.add('has-rail');
  var ind=r.querySelector('.ind'),gh=r.querySelector('.ghost'),tog=r.querySelector('.rtog'),items=[].slice.call(r.querySelectorAll('.ri')),c=r.querySelector('.ri.on'),pinned=false,ht;
  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -282,9 +283,10 @@ var GREV={"rating": 4.9, "count": 43, "url": "https://maps.app.goo.gl/Wn3R3nRprt
  items.forEach(function(a){
   a.addEventListener('mouseenter',function(){if(!desk.matches)return;gh.style.transition=gh.classList.contains('show')?'transform .35s cubic-bezier(.22,1,.36,1),width .35s,height .35s,opacity .2s':'opacity .2s';put(gh,box(a));gh.classList.add('show')});
   a.addEventListener('click',function(e){var b=a.getBoundingClientRect(),d=Math.max(b.width,b.height)*2.2,rp=document.createElement('span');rp.className='rip';rp.style.width=rp.style.height=d+'px';rp.style.left=((e.clientX||b.left+b.width/2)-b.left)+'px';rp.style.top=((e.clientY||b.top+b.height/2)-b.top)+'px';a.appendChild(rp);setTimeout(function(){rp.remove()},650);
-   var href=a.getAttribute('href')||'';if(a===c||/^(tel:|https?:)/.test(href))return;
+   var href=a.getAttribute('href')||'';if(!href||a===c||/^(tel:|https?:)/.test(href))return;
    if(c){e.preventDefault();var A=box(c),B=box(a);c.classList.remove('on');a.classList.add('on');c=a;liquid(A,B);setTimeout(function(){location.href=href},RM?0:380)}});
  });
+ var mb=r.querySelector('.rmenu');if(mb)mb.addEventListener('click',function(){var b=document.getElementById('burger');if(b)b.click()});
  var cta=r.querySelector('.rcta');if(cta&&cta.getAttribute('href')==='#offerte'){cta.addEventListener('click',function(e){var o=document.getElementById('offerte');if(!o)return;e.preventDefault();o.scrollIntoView({behavior:RM?'auto':'smooth'})})}
  addEventListener('resize',place);requestAnimationFrame(place);setTimeout(place,400);
 })();
