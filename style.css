@@ -857,3 +857,9 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
  .fbtns{gap:8px!important}
  .fbtns .btn{flex:1 1 0;min-height:48px;padding-left:10px!important;padding-right:10px!important;font-size:15px}
 }
+@media (max-width:760px){
+ .env.is-open .pocket,.env.is-open .tuck{display:none!important}
+ .env.is-open .letter{padding-bottom:14px!important;box-shadow:0 10px 30px rgba(10,40,18,.10)}
+ .fbtns .btn{flex:1 1 100%!important;white-space:nowrap}
+ .envhint{display:none}
+}
