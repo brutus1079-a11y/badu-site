@@ -245,5 +245,8 @@ var GREV={"rating": 4.9, "count": 43, "url": "https://maps.app.goo.gl/Wn3R3nRprt
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
 
-/* Wunschtermin: «tt/mm/jjjj» erst zeigen, wenn das Feld aktiv oder gefüllt ist (05.12.2026) */
-(function(){[].forEach.call(document.querySelectorAll('.qf input[type=date]'),function(d){function u(){d.classList.toggle('has',!!d.value)}d.addEventListener('change',u);d.addEventListener('input',u);u()})})();
+/* Wunschtermin: Textfeld mit Platzhalter, beim Antippen Kalender (05.12.2026) */
+(function(){[].forEach.call(document.querySelectorAll('.qf input[data-date]'),function(d){
+ d.addEventListener('focus',function(){if(d.type!=='date'){d.type='date';try{d.showPicker&&d.showPicker()}catch(e){}}});
+ d.addEventListener('blur',function(){if(!d.value)d.type='text'});
+})})();

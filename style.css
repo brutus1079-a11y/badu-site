@@ -731,10 +731,13 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
 .fpartner{margin:8px 0 0!important;font-size:13px!important;color:#D7E8DA!important}
 .fgrid2 .fpartner a{display:inline;padding:0;font-size:13px;color:#FFD15C;text-decoration:underline}
 
-/* Datum: kein «tt/mm/jjjj» im leeren Feld, ganzes Feld öffnet den Kalender (05.12.2026) */
-.qf input[type=date]{position:relative}
-.qf input[type=date]:not(:focus):not(.has){color:transparent}
-.qf input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;opacity:0;cursor:pointer}
+/* Felder nur mit Platzhalter, ohne Beschriftung darüber (05.12.2026) */
+.fl{padding-top:12px!important;padding-bottom:12px!important}
+.fl input::placeholder,.fl textarea::placeholder{color:#5C6D60;opacity:1}
+.fl select:invalid{color:#5C6D60}
+.fl select option{color:#0D3B1A}
+.fl input[type=date]{min-height:24px}
+
 /* Leistung-Auswahl: Liste in Badu-Farben (Chrome/Edge mit anpassbarem Select; andere Browser: Standard) */
 @supports (appearance:base-select){
 .qf select[name=Leistung],.qf select[name=Leistung]::picker(select){appearance:base-select}
@@ -747,4 +750,9 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
 .qf select[name=Leistung] option:hover,.qf select[name=Leistung] option:focus-visible{background:#EAF2EB;outline:none}
 .qf select[name=Leistung] option:checked{background:#0F5323;color:#fff}
 .qf select[name=Leistung] option::checkmark{color:#FFB205}
+}
+@supports (appearance:base-select){
+.qf select[name=Leistung]{display:flex;align-items:center;min-height:24px}
+.qf select[name=Leistung]::picker-icon{transform:translateY(-2px) rotate(45deg)}
+.qf select[name=Leistung]:has(option[value=""]:checked){color:#5C6D60}
 }
