@@ -879,3 +879,14 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
  .rail .rcta span{display:none}
  .rail .rbadge{left:calc(50% + 7px);top:9px}
 }
+/* Handy-Startseite: Video ganz sichtbar (beide Personen), Text darunter und kürzer (05.12.2026) */
+@media (max-width:760px){
+ body.has-rail .hero{display:flex!important;flex-direction:column!important;min-height:0!important;background:#0D3B1A!important;padding:0!important}
+ body.has-rail .hero .hbg{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:5/4!important;object-fit:cover!important;object-position:100% 40%!important;transform:none!important;order:0;margin:0!important;border-radius:0!important}
+ body.has-rail .hero .veil{display:none!important}
+ body.has-rail .hero > .in{order:1;flex:none!important;padding:22px 20px 26px!important;background:linear-gradient(180deg,#0D3B1A,#0B331A)}
+ body.has-rail .hero .htext{padding:0!important;gap:14px!important;justify-content:flex-start}
+ body.has-rail .hero .hkick,body.has-rail .hero .lead,body.has-rail .hero .hlink{display:none!important}
+ body.has-rail .hero .h1{font-size:clamp(28px,8vw,34px)!important;text-shadow:none}
+ body.has-rail .hero .hcta .btn{min-height:52px}
+}
