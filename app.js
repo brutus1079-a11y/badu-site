@@ -115,7 +115,7 @@ function bindForm(f){
   var rows=['Kunde: '+f.typ.value].concat([].map.call(f.querySelectorAll('select,input:not([type=radio]):not([name=botcheck]),textarea'),function(i){return i.value.trim()&&!i.closest('[hidden]')?i.name+': '+i.value.trim()+(i.dataset.kt?' ('+i.dataset.kt+')':''):''}).filter(Boolean));
   var body='Guten Tag\n\nIch bitte um eine Offerte:\n\n'+rows.join('\n')+'\n\nFreundliche Grüsse';
   var url=via==='wa'?'https://wa.me/41788307216?text='+encodeURIComponent(body):'mailto:info@badufacility.ch?subject='+encodeURIComponent('Offerte: '+f.Leistung.value+' ('+f.typ.value+')')+'&body='+encodeURIComponent(body);
-  var showOk=function(sent){if(window.baduTrack)window.baduTrack(sent?'generate_lead':'offer_prepared',{form:'offerte'});ok.querySelector('h3').textContent=sent?'Anfrage gesendet':'Anfrage vorbereitet';ok.querySelector('p').textContent=sent?'Danke! Ihre Anfrage ist bei uns angekommen. Wir melden uns mit Ihrer Offerte.':'Ihre Nachricht wurde in Ihrem E-Mail- oder WhatsApp-Programm geöffnet. Senden Sie sie dort ab – wir melden uns mit Ihrer Offerte.';ok.hidden=false;ok.setAttribute('tabindex','-1');ok.focus({preventScroll:true})};
+  var showOk=function(sent){if(window.baduStat)window.baduStat(sent?'form-sent':'form-prepared');if(window.baduTrack)window.baduTrack(sent?'generate_lead':'offer_prepared',{form:'offerte'});ok.querySelector('h3').textContent=sent?'Anfrage gesendet':'Anfrage vorbereitet';ok.querySelector('p').textContent=sent?'Danke! Ihre Anfrage ist bei uns angekommen. Wir melden uns mit Ihrer Offerte.':'Ihre Nachricht wurde in Ihrem E-Mail- oder WhatsApp-Programm geöffnet. Senden Sie sie dort ab – wir melden uns mit Ihrer Offerte.';ok.hidden=false;ok.setAttribute('tabindex','-1');ok.focus({preventScroll:true})};
   if(via!=='wa'&&W3K){
    var sb=f.querySelector('[data-via=mail]'),old=sb.innerHTML;sb.disabled=true;sb.textContent='Wird gesendet …';
    var em=f.querySelector('[type=email]').value.trim();
@@ -289,4 +289,31 @@ var GREV={"rating": 4.9, "count": 43, "url": "https://maps.app.goo.gl/Wn3R3nRprt
  var mb=r.querySelector('.rmenu');if(mb)mb.addEventListener('click',function(){var b=document.getElementById('burger');if(b)b.click()});
  var cta=r.querySelector('.rcta');if(cta&&cta.getAttribute('href')==='#offerte'){cta.addEventListener('click',function(e){var o=document.getElementById('offerte');if(!o)return;e.preventDefault();o.scrollIntoView({behavior:RM?'auto':'smooth'})})}
  addEventListener('resize',place);requestAnimationFrame(place);setTimeout(place,400);
+})();
+/* Anonyme Besucherstatistik (06.12.2026): ohne Cookies, ohne IP, ohne Personendaten.
+   Gezählt werden nur Seite, Herkunfts-Kategorie, Gerät (Handy/Computer) und Klicks. Interne Seite: /analise/ */
+(function(){
+ var API='https://badu-stats.badu-stats.workers.dev/e';
+ if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))API='http://localhost:8788/e';
+ var skip=false;try{var q=new URLSearchParams(location.search).get('intern');if(q==='1')localStorage.setItem('badu-intern','1');if(q==='0')localStorage.removeItem('badu-intern');skip=localStorage.getItem('badu-intern')==='1'}catch(e){}
+ if(skip||navigator.webdriver===true||/\/analise\//.test(location.pathname))return;
+ function classify(){var p=new URLSearchParams(location.search),s=(p.get('utm_source')||'').toLowerCase(),m=(p.get('utm_medium')||'').toLowerCase();
+  if(p.get('gclid')||p.get('gbraid')||p.get('wbraid')||(s==='google'&&/cpc|paid|ads/.test(m)))return'google-ads';
+  if(/^(facebook|instagram|meta|fb|ig)$/.test(s)&&/cpc|paid|ads/.test(m))return'meta-ads';
+  if(s){if(/instagram|^ig$/.test(s))return'instagram';if(/facebook|^fb$/.test(s))return'facebook';if(/whatsapp|^wa$/.test(s))return'whatsapp';if(/local/.test(s))return'local';if(/google/.test(s))return'google';return'andere'}
+  if(p.get('fbclid'))return'facebook';
+  var h='';try{h=document.referrer?new URL(document.referrer).hostname.toLowerCase():''}catch(e){}
+  if(!h||/badufacility\.ch$/.test(h))return'direkt';if(/(^|\.)google\./.test(h))return'google';if(/bing\.com$|duckduckgo|ecosia|yahoo/.test(h))return'bing';
+  if(/instagram\.com$/.test(h))return'instagram';if(/facebook\.com$|fb\.com$|messenger\.com$/.test(h))return'facebook';if(/whatsapp\.(com|net)$|wa\.me$/.test(h))return'whatsapp';if(/local\.ch$|search\.ch$/.test(h))return'local';return'andere'}
+ var ss=null;try{ss=sessionStorage}catch(e){}
+ var src='',camp='';try{src=ss&&ss.getItem('baduStatSrc')||'';camp=ss&&ss.getItem('baduStatCamp')||''}catch(e){}
+ var first=!src;if(first){src=classify();camp=src.slice(-4)==='-ads'?(new URLSearchParams(location.search).get('utm_campaign')||'').toLowerCase().slice(0,60):'';try{ss&&ss.setItem('baduStatSrc',src);ss&&ss.setItem('baduStatCamp',camp)}catch(e){}}
+ var page=decodeURIComponent(location.pathname).replace(/index\.html$/,'').replace(/^\/|\/$/g,'').split('/')[0]||'home';
+ var dev=matchMedia('(pointer:coarse)').matches?'handy':'computer',sent={};
+ function t(ev,once){if(once!==false&&sent[ev])return;sent[ev]=1;try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({ev:ev,page:page,src:src,camp:camp,dev:dev}),keepalive:true}).catch(function(){})}catch(e){}}
+ window.baduStat=t;
+ if(first)t('visit');t('view');
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href],button');if(!a)return;var h=a.getAttribute('href')||'';
+  if(/^tel:/i.test(h))t('cta-phone');else if(/^mailto:/i.test(h))t('cta-email');else if(/wa\.me|whatsapp/i.test(h))t('cta-whatsapp');else if(/offerte/i.test(h))t('cta-offerte')},true);
+ document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('form'))t('form-start')},true);
 })();
