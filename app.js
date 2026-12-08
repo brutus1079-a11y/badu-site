@@ -115,7 +115,7 @@ function bindForm(f){
   var rows=['Kunde: '+f.typ.value].concat([].map.call(f.querySelectorAll('select,input:not([type=radio]):not([name=botcheck]),textarea'),function(i){return i.value.trim()&&!i.closest('[hidden]')?i.name+': '+i.value.trim()+(i.dataset.kt?' ('+i.dataset.kt+')':''):''}).filter(Boolean));
   var body='Guten Tag\n\nIch bitte um eine Offerte:\n\n'+rows.join('\n')+'\n\nFreundliche Grüsse';
   var url=via==='wa'?'https://wa.me/41788307216?text='+encodeURIComponent(body):'mailto:info@badufacility.ch?subject='+encodeURIComponent('Offerte: '+f.Leistung.value+' ('+f.typ.value+')')+'&body='+encodeURIComponent(body);
-  var showOk=function(sent){if(window.baduStat)window.baduStat(sent?'form-sent':'form-prepared');if(window.baduTrack)window.baduTrack(sent?'generate_lead':'offer_prepared',{form:'offerte'});ok.querySelector('h3').textContent=sent?'Anfrage gesendet':'Anfrage vorbereitet';ok.querySelector('p').textContent=sent?'Danke! Ihre Anfrage ist bei uns angekommen. Wir melden uns mit Ihrer Offerte.':'Ihre Nachricht wurde in Ihrem E-Mail- oder WhatsApp-Programm geöffnet. Senden Sie sie dort ab – wir melden uns mit Ihrer Offerte.';ok.hidden=false;ok.setAttribute('tabindex','-1');ok.focus({preventScroll:true})};
+  var showOk=function(sent){if(window.baduStat)window.baduStat(sent?'form-sent':'form-prepared');if(window.baduTrack)window.baduTrack(sent?'generate_lead':'offer_prepared',{form:'offerte'});if(window.baduConv)window.baduConv(sent?'lead':'kontakt');ok.querySelector('h3').textContent=sent?'Anfrage gesendet':'Anfrage vorbereitet';ok.querySelector('p').textContent=sent?'Danke! Ihre Anfrage ist bei uns angekommen. Wir melden uns mit Ihrer Offerte.':'Ihre Nachricht wurde in Ihrem E-Mail- oder WhatsApp-Programm geöffnet. Senden Sie sie dort ab – wir melden uns mit Ihrer Offerte.';ok.hidden=false;ok.setAttribute('tabindex','-1');ok.focus({preventScroll:true})};
   if(via!=='wa'&&W3K){
    var sb=f.querySelector('[data-via=mail]'),old=sb.innerHTML;sb.disabled=true;sb.textContent='Wird gesendet …';
    var em=f.querySelector('[type=email]').value.trim();
@@ -169,26 +169,31 @@ var GREV={"rating": 4.9, "count": 43, "url": "https://maps.app.goo.gl/Wn3R3nRprt
 
 })();
 
-/* Google Analytics 4 (Badu Facility, G-4SPCGPR4LT) nur nach ausdrücklicher Einwilligung.
-   Ohne «Analytics erlauben» wird nichts von Google geladen und kein Cookie gesetzt. */
+/* Google Analytics 4 (G-4SPCGPR4LT) + Google-Ads-Conversion-Messung (AW-18615317340) nur nach ausdrücklicher Einwilligung.
+   Ohne «Alle erlauben» wird nichts von Google geladen und kein Cookie gesetzt. Personalisierte Werbung bleibt immer aus.
+   Alte Wahl «analytics» (vor Dez. 2026) = nur Analytics, keine Ads-Messung. */
 (function(){
- var GA='G-4SPCGPR4LT',KEY='badu-consent-v1',loaded=false;
+ var GA='G-4SPCGPR4LT',AW='AW-18615317340',KEY='badu-consent-v1',loaded=false,ads=false;
+ var CONV={lead:AW+'/8poHCKevjMYdENzmvKxF',kontakt:AW+'/b74MCNea5ccdENzmvKxF'};
  window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments)}
  gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
  function read(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
  function save(c){try{localStorage.setItem(KEY,JSON.stringify({choice:c,date:new Date().toISOString()}))}catch(e){}}
- function load(){if(loaded)return;loaded=true;gtag('consent','update',{analytics_storage:'granted'});var t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(t);gtag('js',new Date());gtag('config',GA,{allow_google_signals:false,allow_ad_personalization_signals:false})}
+ function load(withAds){if(withAds&&!ads){ads=true;gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted'})}if(loaded){if(ads)gtag('config',AW,{allow_ad_personalization_signals:false});return}loaded=true;gtag('consent','update',{analytics_storage:'granted'});var t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(t);gtag('js',new Date());gtag('config',GA,{allow_google_signals:false,allow_ad_personalization_signals:false});if(ads)gtag('config',AW,{allow_ad_personalization_signals:false})}
  window.baduTrack=function(name,params){if(loaded)gtag('event',name,params||{})};
+ /* Google-Ads-Conversion: lead = Anfrage gesendet, kontakt = Klick auf Anrufen/WhatsApp (oder Anfrage per WhatsApp/E-Mail vorbereitet) */
+ window.baduConv=function(kind){if(ads&&CONV[kind])gtag('event','conversion',{send_to:CONV[kind],value:1,currency:'CHF'})};
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^tel:|wa\.me|whatsapp/i.test(h))window.baduConv('kontakt')},true);
  function open(){
   if(document.querySelector('.ckb'))return;
   var root=(document.body&&document.body.getAttribute('data-root'))||'./';
   var b=document.createElement('aside');b.className='ckb';b.setAttribute('role','dialog');b.setAttribute('aria-labelledby','ckbT');
-  b.innerHTML='<p class="ckt" id="ckbT">Ihre Privatsphäre</p><p>Mit Ihrer Zustimmung verwenden wir Google Analytics, um zu sehen, wie unsere Website genutzt wird. Keine Werbe-Cookies, keine Formularinhalte. <a href="'+root+'cookies/">Mehr erfahren</a></p><div class="ckx"><button type="button" class="btn bo" data-c="essential">Nur notwendige</button><button type="button" class="btn by" data-c="analytics">Analytics erlauben</button></div>';
-  b.addEventListener('click',function(e){var k=e.target.closest('[data-c]');if(!k)return;var c=k.getAttribute('data-c');save(c);if(c==='analytics')load();else gtag('consent','update',{analytics_storage:'denied'});b.remove()});
+  b.innerHTML='<p class="ckt" id="ckbT">Ihre Privatsphäre</p><p>Mit Ihrer Zustimmung verwenden wir Google Analytics und messen, ob unsere Google-Anzeigen zu Anfragen führen. Keine personalisierte Werbung, keine Formularinhalte. <a href="'+root+'cookies/">Mehr erfahren</a></p><div class="ckx"><button type="button" class="btn bo" data-c="essential">Nur notwendige</button><button type="button" class="btn by" data-c="all">Alle erlauben</button></div>';
+  b.addEventListener('click',function(e){var k=e.target.closest('[data-c]');if(!k)return;var c=k.getAttribute('data-c');save(c);if(c==='all')load(true);else gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied'});b.remove()});
   document.body.appendChild(b);
  }
  function init(){
-  var c=read();if(c&&c.choice==='analytics')load();else if(!c)setTimeout(open,900);
+  var c=read();if(c&&c.choice==='all')load(true);else if(c&&c.choice==='analytics')load(false);else if(!c)setTimeout(open,900);
   [].forEach.call(document.querySelectorAll('.fbot span:last-child'),function(sp){var a=document.createElement('a');a.href='#';a.textContent='Cookie-Einstellungen';a.addEventListener('click',function(e){e.preventDefault();open()});sp.appendChild(document.createTextNode(' · '));sp.appendChild(a)});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
