@@ -170,7 +170,7 @@ var GREV={"rating": 4.9, "count": 43, "url": "https://maps.app.goo.gl/Wn3R3nRprt
 })();
 
 /* Google Analytics 4 (G-4SPCGPR4LT) + Google-Ads-Conversion-Messung (AW-18615317340) nur nach ausdrücklicher Einwilligung.
-   Ohne «Alle erlauben» wird nichts von Google geladen und kein Cookie gesetzt. Personalisierte Werbung bleibt immer aus.
+   Ohne «Alle erlauben» läuft nur die cookielose Conversion-Messung (Consent Mode, keine Cookies, IP gekürzt, ads_data_redaction). Personalisierte Werbung bleibt immer aus.
    Alte Wahl «analytics» (vor Dez. 2026) = nur Analytics, keine Ads-Messung. */
 (function(){
  var GA='G-4SPCGPR4LT',AW='AW-18615317340',KEY='badu-consent-v1',loaded=false,ads=false;
@@ -179,10 +179,12 @@ var GREV={"rating": 4.9, "count": 43, "url": "https://maps.app.goo.gl/Wn3R3nRprt
  gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
  function read(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
  function save(c){try{localStorage.setItem(KEY,JSON.stringify({choice:c,date:new Date().toISOString()}))}catch(e){}}
- function load(withAds){if(withAds&&!ads){ads=true;gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted'})}if(loaded){if(ads)gtag('config',AW,{allow_ad_personalization_signals:false});return}loaded=true;gtag('consent','update',{analytics_storage:'granted'});var t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(t);gtag('js',new Date());gtag('config',GA,{allow_google_signals:false,allow_ad_personalization_signals:false});if(ads)gtag('config',AW,{allow_ad_personalization_signals:false})}
+ var base=false;
+ function boot(){if(base)return;base=true;var t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+AW;document.head.appendChild(t);gtag('set','url_passthrough',true);gtag('set','ads_data_redaction',true);gtag('js',new Date());gtag('config',AW,{allow_ad_personalization_signals:false})}
+ function load(withAds){boot();if(withAds&&!ads){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted'})}if(loaded){ads=ads||withAds;return}loaded=true;ads=ads||withAds;gtag('consent','update',{analytics_storage:'granted'});gtag('config',GA,{allow_google_signals:false,allow_ad_personalization_signals:false})}
  window.baduTrack=function(name,params){if(loaded)gtag('event',name,params||{})};
  /* Google-Ads-Conversion: lead = Anfrage gesendet, kontakt = Klick auf Anrufen/WhatsApp (oder Anfrage per WhatsApp/E-Mail vorbereitet) */
- window.baduConv=function(kind){if(ads&&CONV[kind])gtag('event','conversion',{send_to:CONV[kind],value:1,currency:'CHF'})};
+ window.baduConv=function(kind){boot();if(CONV[kind])gtag('event','conversion',{send_to:CONV[kind],value:1,currency:'CHF'})};
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^tel:|wa\.me|whatsapp/i.test(h))window.baduConv('kontakt')},true);
  function open(){
   if(document.querySelector('.ckb'))return;
@@ -193,7 +195,7 @@ var GREV={"rating": 4.9, "count": 43, "url": "https://maps.app.goo.gl/Wn3R3nRprt
   document.body.appendChild(b);
  }
  function init(){
-  var c=read();if(c&&c.choice==='all')load(true);else if(c&&c.choice==='analytics')load(false);else if(!c)setTimeout(open,900);
+  boot();var c=read();if(c&&c.choice==='all')load(true);else if(c&&c.choice==='analytics')load(false);else if(!c)setTimeout(open,900);
   [].forEach.call(document.querySelectorAll('.fbot span:last-child'),function(sp){var a=document.createElement('a');a.href='#';a.textContent='Cookie-Einstellungen';a.addEventListener('click',function(e){e.preventDefault();open()});sp.appendChild(document.createTextNode(' · '));sp.appendChild(a)});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
